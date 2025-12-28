@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sangam Ujjain - Sacred Journey to the Divine City{% endblock %}</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="{% block description %}Experience the divine journey to Ujjain, home of Mahakaleshwar Jyotirlinga. Your spiritual companion for Kumbh Mela 2028 and sacred temple visits.{% endblock %}">
+    <meta name="keywords" content="Ujjain, Mahakaleshwar, Kumbh Mela, Jyotirlinga, Pilgrimage, Spiritual Journey, Sacred Temples, Shipra River">
+    <meta name="author" content="Sangam Ujjain">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sangamujjain.com{% block canonical %}{% endblock %}">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="{% block og_title %}Sangam Ujjain - Sacred Journey to the Divine City{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Experience the divine journey to Ujjain, home of Mahakaleshwar Jyotirlinga. Your spiritual companion for Kumbh Mela 2028.{% endblock %}">
+    <meta property="og:image" content="{{ url_for('static', filename='assets/ujjain_city_1.png', _external=True) }}">
+    <meta property="og:url" content="https://sangamujjain.com{% block og_url %}{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sangam Ujjain">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}Sangam Ujjain - Sacred Journey to the Divine City{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Experience the divine journey to Ujjain, home of Mahakaleshwar Jyotirlinga. Your spiritual companion for Kumbh Mela 2028.{% endblock %}">
+    <meta name="twitter:image" content="{{ url_for('static', filename='assets/ujjain_city_1.png', _external=True) }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='assets/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='assets/logo.png') }}">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#ea580c">
+    <meta name="msapplication-TileColor" content="#ea580c">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    
+    <!-- Critical inline styles for immediate rendering -->
+    <style>
+        /* Enhanced CSS Variables */
+        :root {
+            --primary-orange: #ff6b35;
+            --secondary-orange: #ff8c42;
+            --accent-gold: #ffd23f;
+            --deep-saffron: #e63946;
+            --warm-brown: #8b4513;
+            --electric-blue: #0066ff;
+            --vibrant-purple: #8b5cf6;
+            --emerald-green: #10b981;
+            --coral-pink: #ff6b9d;
+            --gradient-primary: linear-gradient(135deg, #ff6b35 0%, #ffd23f 100%);
+            --gradient-secondary: linear-gradient(135deg, #8b5cf6 0%, #0066ff 100%);
+            --shadow-glow: 0 0 30px rgba(255, 107, 53, 0.4);
+        }
+        
+        /* Font Families */
+        .font-cinzel { font-family: 'Cinzel', serif !important; }
+        .font-inter { font-family: 'Inter', sans-serif !important; }
+        .font-playfair { font-family: 'Playfair Display', serif !important; }
+        .font-poppins { font-family: 'Inter', sans-serif !important; }
+        
+        /* Enhanced Text Gradient */
+        .text-gradient {
+            background: var(--gradient-primary) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            font-weight: 600 !important;
+        }
+        
+        .text-gradient-secondary {
+            background: var(--gradient-secondary) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            font-weight: 600 !important;
+        }
+        
+        /* Enhanced Modern Shadows */
+        .shadow-custom {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+        }
+        
+        .shadow-glow {
+            box-shadow: var(--shadow-glow) !important;
+        }
+        
+        .shadow-colored {
+            box-shadow: 0 8px 32px rgba(139, 92, 246, 0.3) !important;
+        }
+        
+        /* Enhanced Card Hover Effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            border-radius: 16px !important;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02) !important;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .card-modern {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            border-radius: 24px !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        /* Enhanced Navigation styles */
+        .nav-link {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .nav-link:hover::before {
+            opacity: 0.1;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -2px;
+            left: 50%;
+            background: var(--gradient-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+        
+        /* Enhanced Responsive fixes */
+        @media (max-width: 768px) {
+            .card-hover:hover {
+                transform: translateY(-4px) !important;
+            }
+            
+            .nav-link {
+                padding: 0.75rem 1rem;
+            }
+        }
+        
+        /* Glassmorphism effects */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Modern animations */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-orange': '#ff6b35',
+                        'secondary-orange': '#ff8c42',
+                        'accent-gold': '#ffd23f',
+                        'deep-saffron': '#e63946',
+                        'warm-brown': '#8b4513',
+                        'electric-blue': '#0066ff',
+                        'vibrant-purple': '#8b5cf6',
+                        'emerald-green': '#10b981',
+                        'coral-pink': '#ff6b9d',
+                    },
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-orange-50 font-inter animate-fade-in">
+    <!-- Enhanced Modern Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect shadow-glow transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-14">
+                <!-- Compact Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-primary rounded-full blur-sm opacity-30 animate-pulse-slow"></div>
+                        <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Sangam Logo" class="relative w-8 h-8 rounded-full shadow-glow">
+                    </div>
+                    <span class="text-lg font-cinzel font-bold text-gradient">Sangam Ujjain</span>
+                </div>
+                
+                <!-- Compact Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="/" class="nav-link text-gray-700 hover:text-primary-orange font-medium text-sm">
+                        <i class="fas fa-home mr-2 text-lg"></i>Home
+                    </a>
+                    {% if session.user_id %}
+                        <a href="/main" class="nav-link text-gray-700 hover:text-primary-orange font-semibold">
+                            <i class="fas fa-compass mr-1 text-xs"></i>Dashboard
+                        </a>
+                        <a href="/sacred-streams" class="nav-link text-gray-700 hover:text-primary-orange font-medium text-sm">
+                            <i class="fas fa-water mr-1 text-xs"></i>Sacred Streams
+                        </a>
+                        <a href="/chatbot" class="nav-link text-gray-700 hover:text-primary-orange font-medium text-sm">
+                            <i class="fas fa-robot mr-1 text-xs"></i>Sangam Sathi
+                        </a>
+                        <button class="btn-primary px-6 py-2 text-sm font-semibold" onclick="window.location.href='/logout'">Logout</button>
+                    {% else %}
+                        <button class="btn-primary px-6 py-2 text-sm font-semibold" onclick="window.location.href='/login'">Login</button>
+                    {% endif %}
+                </div>
+                
+                <!-- Compact Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center transition-all duration-300 hover:scale-110">
+                        <i class="fas fa-bars text-gray-700 text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Compact Mobile Navigation Menu -->
+        <div id="mobile-menu" class="md:hidden hidden glass-effect border-t border-white/20">
+            <div class="px-4 pt-3 pb-4 space-y-2">
+                <a href="/" class="block px-3 py-2 text-gray-700 hover:text-primary-orange hover:bg-white/10 rounded-lg font-medium text-sm transition-all duration-300">
+                    <i class="fas fa-home mr-2 text-primary-orange text-xs"></i>Home
+                </a>
+                {% if session.user_id %}
+                    <a href="/main" class="block px-3 py-2 text-gray-700 hover:text-primary-orange hover:bg-white/10 rounded-lg font-medium text-sm transition-all duration-300">
+                        <i class="fas fa-compass mr-2 text-primary-orange text-xs"></i>Dashboard
+                    </a>
+                    <a href="/sacred-streams" class="block px-3 py-2 text-gray-700 hover:text-primary-orange hover:bg-white/10 rounded-lg font-medium text-sm transition-all duration-300">
+                        <i class="fas fa-water mr-2 text-primary-orange text-xs"></i>Sacred Streams
+                    </a>
+                    <a href="/chatbot" class="block px-3 py-2 text-gray-700 hover:text-primary-orange hover:bg-white/10 rounded-lg font-medium text-sm transition-all duration-300">
+                        <i class="fas fa-robot mr-2 text-primary-orange text-xs"></i>Sangam Sathi
+                    </a>
+                    <div class="pt-2 border-t border-white/20">
+                        <button class="w-full btn-primary text-center py-2 text-xs font-semibold shadow-glow hover:shadow-colored" onclick="window.location.href='/logout'">Logout</button>
+                    </div>
+                {% else %}
+                    <div class="pt-2 border-t border-white/20">
+                        <a href="/login" class="btn-primary text-center py-2 text-xs font-semibold shadow-glow hover:shadow-colored">Login</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content with proper top padding to avoid navbar overlap -->
+    <main class="pt-14">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Sangam Logo" class="w-12 h-12 rounded-full">
+                        <span class="text-2xl font-cinzel font-bold text-gradient">Sangam Ujjain</span>
+                    </div>
+                    <p class="text-gray-300 mb-4 max-w-md">
+                        Your spiritual companion for the sacred journey to Ujjain, the city of Mahakal. 
+                        Experience the divine energy of one of India's most sacred pilgrimage destinations.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary-orange transition-colors">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="/login" class="btn-primary px-4 py-2 text-xs font-semibold shadow-glow hover:shadow-colored">
+                            <i class="fas fa-user mr-1 text-xs"></i>Login
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary-orange transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary-orange transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#temples" class="text-gray-300 hover:text-primary-orange transition-colors">Sacred Temples</a></li>
+                        <li><a href="#kumbh" class="text-gray-300 hover:text-primary-orange transition-colors">Kumbh Mela 2028</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-primary-orange transition-colors">Pilgrimage Services</a></li>
+                        <li><a href="/login" class="text-gray-300 hover:text-primary-orange transition-colors">Login</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-primary-orange"></i>
+                            Ujjain, Madhya Pradesh
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-primary-orange"></i>
+                            +91 12345 67890
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-primary-orange"></i>
+                            info@sangamujjain.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Sangam Ujjain. All rights reserved. | Designed for spiritual seekers and pilgrims.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Removed duplicate chatbot - using the one in main.html instead -->
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        });
+
+        // Tab navigation function for unified navigation
+        function showTab(tabName) {
+            // If we're not on the main page, redirect to main page with the tab
+            if (window.location.pathname !== '/main') {
+                window.location.href = '/main#' + tabName;
+                return;
+            }
+            
+            // If showTab function exists on main page, use it
+            if (typeof window.showTabContent === 'function') {
+                window.showTabContent(tabName);
+            }
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-white/98');
+                navbar.classList.remove('bg-white/95');
+            } else {
+                navbar.classList.add('bg-white/95');
+                navbar.classList.remove('bg-white/98');
+            }
+        });
+        
+        // Chatbot functionality
+        function toggleChatbot() {
+            const widget = document.getElementById('chatbot-widget');
+            widget.classList.toggle('hidden');
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('chatbot-input');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatbot-messages');
+            
+            // Add user message
+            messagesContainer.innerHTML += `
+                <div class="flex items-start space-x-2 justify-end">
+                    <div class="bg-primary-orange text-white rounded-lg p-3 max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Send to backend
+            fetch('/api/chatbot', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: message })
+            })
+            .then(response => response.json())
+            .then(data => {
+                messagesContainer.innerHTML += `
+                    <div class="flex items-start space-x-2">
+                        <img src="{{ url_for('static', filename='assets/chatbot_icon.png') }}" alt="Bot" class="w-6 h-6 rounded-full">
+                        <div class="bg-gray-100 rounded-lg p-3 max-w-xs">
+                            <p class="text-sm">${data.response}</p>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+        
+        // Enter key for chatbot
+        document.getElementById('chatbot-input')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+
+    {% block scripts %}{% endblock %}
+
+    {% if not on_login_page %}
+        <!-- Temporarily disabled to fix infinite reload -->
+        <!-- <script src="{{ url_for('static', filename='js/main.js') }}"></script> -->
+    {% endif %}
+</body>
+</html>
